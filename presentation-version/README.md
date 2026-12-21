@@ -51,7 +51,6 @@ Use the sample password only with these demonstration accounts. New student acco
 
 - Records and hashed password credentials are kept in this browser's `localStorage`; a “keep me signed in” user ID is stored locally, or for the current tab if unchecked.
 - Sample records are created only the first time this browser opens the demo. Refreshing does not remove user changes.
-- If a built-in account cannot sign in, use **Restore demo logins** on the login page. It resets the seven sample-account passwords to `password` and reactivates them without deleting room, application, or allocation records.
 - Password reset is a local simulation: it changes the password in browser storage and does not send an email.
 - Browser storage is editable by the person using the browser, is not a trusted database, and is not shared between visitors or devices. The role checks are for demonstrating UI workflows, not for securing data.
 - Do not enter real personal data or reuse real passwords. This static app is not appropriate for production authentication, authorization, file storage, or multi-user data.

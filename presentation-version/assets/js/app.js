@@ -139,7 +139,6 @@
         <span>Admin</span><code>admin@dorm.com</code><span>Dorm manager</span><code>manager@dorm.com</code>
         <span>Student</span><code>juan@student.com</code><span>Sample password</span><code>password</code>
       </div><p style="margin:8px 0 0">Demo passwords are hashed in browser storage, but this is not production authentication.</p></div>`;
-      form += `<div class="demo-box"><strong>Can't sign in?</strong><p style="margin:6px 0 10px">Restore the built-in demo account passwords. This keeps your room, application, and allocation records.</p><button class="btn secondary full" type="button" data-action="restore-demo-logins">Restore demo logins</button></div>`;
     }
     return `<div class="auth-wrap"><section class="auth-card">
       <div class="brand"><h1>⌂ DormHub</h1><p>Dormitory Allocation System</p></div>
@@ -657,14 +656,6 @@
       DormDB.init().then(() => {
         showToast("Sample data restored. Sign in again to continue.");
         location.hash = "#login";
-        render();
-      }).catch(error => showToast(error.message, true));
-    } else if (action === "restore-demo-logins") {
-      if (!confirmAction("Reset the built-in demo account passwords to 'password' and reactivate those accounts? Other demo records will be kept.")) return;
-      DormDB.restoreDemoAccounts().then(() => {
-        sessionStorage.removeItem(DormDB.sessionKey);
-        localStorage.removeItem(DormDB.sessionKey);
-        showToast("Demo accounts restored. Use the listed email addresses and password 'password'.");
         render();
       }).catch(error => showToast(error.message, true));
     }
