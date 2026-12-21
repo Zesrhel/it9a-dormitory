@@ -82,6 +82,51 @@
       }];
       return { users, rooms, applications, allocations, activities: [] };
     },
+    async restoreDemoAccounts() {
+      const specs = [
+        ["System Administrator", "admin@dorm.com", "admin", null],
+        ["Dorm Manager", "manager@dorm.com", "dorm_manager", null],
+        ["Juan Dela Cruz", "juan@student.com", "student", ["STU-2026-001", "BS Computer Science", "3rd Year", "09171234567"]],
+        ["Maria Santos", "maria@student.com", "student", ["STU-2026-002", "BS Information Technology", "2nd Year", "09181234567"]],
+        ["Pedro Reyes", "pedro@student.com", "student", ["STU-2026-003", "BS Computer Engineering", "4th Year", "09191234567"]],
+        ["Ana Garcia", "ana@student.com", "student", ["STU-2026-004", "BS Computer Science", "1st Year", "09201234567"]],
+        ["Carlos Tan", "carlos@student.com", "student", ["STU-2026-005", "BS Information Technology", "3rd Year", "09211234567"]]
+      ];
+
+      for (const [name, email, role, info] of specs) {
+        let user = this.data.users.find(item => item.email.toLowerCase() === email);
+        const credentials = await window.DormAuth.createCredential("password");
+
+        if (!user) {
+          user = {
+            id: this.id("usr"),
+            name,
+            email,
+            createdAt: new Date().toISOString(),
+            profilePicture: "",
+            student: null
+          };
+          this.data.users.push(user);
+        }
+
+        user.role = role;
+        user.status = "active";
+        user.deletedAt = null;
+        user.passwordSalt = credentials.salt;
+        user.passwordHash = credentials.hash;
+
+        if (info && !user.student) {
+          user.student = {
+            studentNumber: info[0],
+            course: info[1],
+            yearLevel: info[2],
+            contactNumber: info[3]
+          };
+        }
+      }
+
+      this.save();
+    },
     id(prefix) {
       return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
     },
