@@ -134,11 +134,7 @@
         <button class="btn full" type="submit">Sign In</button>
       </form>
       <p class="auth-links"><a class="link" href="#forgot">Forgot your password?</a></p>
-      <p class="auth-links">Don't have an account? <a class="link" href="#register">Register as Student</a></p>
-      <div class="demo-box"><strong>Sample presentation accounts</strong><div class="demo-grid">
-        <span>Admin</span><code>admin@dorm.com</code><span>Dorm manager</span><code>manager@dorm.com</code>
-        <span>Student</span><code>juan@student.com</code><span>Sample password</span><code>password</code>
-      </div><p style="margin:8px 0 0">Demo passwords are hashed in browser storage, but this is not production authentication.</p></div>`;
+      <p class="auth-links">Don't have an account? <a class="link" href="#register">Register as Student</a></p>`;
     }
     return `<div class="auth-wrap"><section class="auth-card">
       <div class="brand"><h1>⌂ DormHub</h1><p>Dormitory Allocation System</p></div>
